@@ -1,0 +1,33 @@
+{% extends "quotes/base.html" %}
+
+{% block title %}Cytat dnia | Losowy cytat dnia{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="quote-card mb-4">
+            <div class="quote-content mb-4">
+                {{ quote.content|linebreaks }}
+            </div>
+            <div class="quote-author">
+                &mdash; {{ quote.author }}
+            </div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="text-muted small">
+                Wylosowano: {{ current_time|date:"d.m.Y H:i" }}
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-primary">
+                    Losuj ponownie
+                </button>
+            </form>
+        </div>
+        <hr>
+        <div class="text-center">
+            <a class="btn btn-success" href="{% url 'quotes:add' %}">Dodaj kolejny cytat</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
